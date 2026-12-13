@@ -38,7 +38,7 @@ The example produces a valid PE header and lists the sections of the demo execut
 
 ## Source layout
 
-The main package is `pe`. Use `from pe import PeImage` for the package entry point. The function groups live in `pe/images/`, `pe/storage/`, `pe/samples/`. The ZIP also exposes the existing import names through the compatibility entries in `pe/exports/`. When building directly from a checkout, include the repo root and that exports directory in the search paths.
+The main package is `pe`. Use `from pe import PeImage` for the package entry point. The function groups live in `pe/images/`, `pe/storage/`, `pe/samples/`. The ZIP also exposes the existing import names through the compatibility entries at the repository root. When building directly from a checkout, include the repo root in the search paths.
 
 ## API reference
 

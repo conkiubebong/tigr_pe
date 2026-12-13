@@ -24,10 +24,10 @@ Build and inspect images on Windows x64 and Linux x64. The emitted images target
 - `pe/images/pe_writer.tg`
 
 - `pe/__init__.tg`
-- `pe/exports/pe_writer.tg`
-- `pe/exports/pe_inspect.tg`
-- `pe/exports/pe_fileio.tg`
-- `pe/exports/pe_demos.tg`
+- `pe_writer.tg`
+- `pe_inspect.tg`
+- `pe_fileio.tg`
+- `pe_demos.tg`
 
 ## Public API
 
@@ -94,10 +94,10 @@ Build and inspect images on Windows x64 and Linux x64. The emitted images target
 ## Package entry points
 
 - `pe` → `pe/__init__.tg`
-- `pe_writer` → `pe/exports/pe_writer.tg`
-- `pe_inspect` → `pe/exports/pe_inspect.tg`
-- `pe_fileio` → `pe/exports/pe_fileio.tg`
-- `pe_demos` → `pe/exports/pe_demos.tg`
+- `pe_writer` → `pe_writer.tg`
+- `pe_inspect` → `pe_inspect.tg`
+- `pe_fileio` → `pe_fileio.tg`
+- `pe_demos` → `pe_demos.tg`
 
 ## Dependencies
 
@@ -109,16 +109,16 @@ Build and inspect images on Windows x64 and Linux x64. The emitted images target
 - `pe/images/pe_inspect.tg` → `pe_writer`
 - `pe/images/pe_writer.tg` → `byteints`
 - `pe/images/pe_writer.tg` → `hexcodec`
-- `pe/exports/pe_writer.tg` → `byteints`
-- `pe/exports/pe_writer.tg` → `hexcodec`
-- `pe/exports/pe_writer.tg` → `pe.images.pe_writer`
-- `pe/exports/pe_inspect.tg` → `byteints`
-- `pe/exports/pe_inspect.tg` → `pe_writer`
-- `pe/exports/pe_inspect.tg` → `pe.images.pe_inspect`
-- `pe/exports/pe_fileio.tg` → `hexcodec`
-- `pe/exports/pe_fileio.tg` → `pe.storage.pe_fileio`
-- `pe/exports/pe_demos.tg` → `pe_writer`
-- `pe/exports/pe_demos.tg` → `byteints`
-- `pe/exports/pe_demos.tg` → `pe.samples.pe_demos`
+- `pe_writer.tg` → `byteints`
+- `pe_writer.tg` → `hexcodec`
+- `pe_writer.tg` → `pe.images.pe_writer`
+- `pe_inspect.tg` → `byteints`
+- `pe_inspect.tg` → `pe_writer`
+- `pe_inspect.tg` → `pe.images.pe_inspect`
+- `pe_fileio.tg` → `hexcodec`
+- `pe_fileio.tg` → `pe.storage.pe_fileio`
+- `pe_demos.tg` → `pe_writer`
+- `pe_demos.tg` → `byteints`
+- `pe_demos.tg` → `pe.samples.pe_demos`
 - `pe/__init__.tg` → `pe.images.pe_writer`
 - `pe/__init__.tg` → `pe.images.pe_inspect`
