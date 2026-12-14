@@ -28,7 +28,7 @@ It prints `True`, then the sections of a demo executable that exits with code 42
 
 | Import | Gives | Page |
 |---|---|---|
-| `pe` | `PeImage`, `pe_new`, `pe_emit`, `pe_verify` only | [API reference](pe/docs/api.md#pe) |
+| `pe` | the main entry: the image builder and `pe_verify` | [API reference](pe/docs/api.md#pe) |
 | `pe_writer` | the image builder: imports, data, relocations, emit | [Building images](pe/docs/building-images.md) |
 | `pe_inspect` | header, section, import and relocation checks | [Inspecting images](pe/docs/inspecting-images.md) |
 | `pe_demos` | ready-made demo executables | [Demos and file output](pe/docs/demos-and-files.md) |

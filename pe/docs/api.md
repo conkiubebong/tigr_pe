@@ -4,7 +4,16 @@ Each heading is a public import name.
 
 ## `pe`
 
-`from pe import ...` gives `PeImage`, `pe_new`, `pe_emit` and `pe_verify`. It does not export `pe_layout`, which `pe_emit` requires, so use `pe_writer` to build an image.
+`from pe import ...` gives what you need to build and check an image. Each name is the same as in `pe_writer` or `pe_inspect`, described below.
+
+- Builder: `PeImage`, `pe_new`, `PE_SUBSYSTEM_CONSOLE`, `PE_SUBSYSTEM_GUI`
+- Inputs: `pe_add_import`, `pe_add_rdata`, `pe_add_rdata_ascii`, `pe_add_data`, `pe_add_bss`
+- Layout and addresses: `pe_layout`, `pe_text_rva`, `pe_iat_rva`, `pe_rdata_rva`, `pe_data_rva`, `pe_bss_rva`, `pe_va`
+- Relocations and patching: `pe_add_reloc64`, `pe_patch_data_u64`
+- Code bytes and output: `pe_code_hex`, `pe_code_rel32`, `pe_emit`
+- Checking: `pe_verify`
+
+The other inspection functions, the demos and file output are in `pe_inspect`, `pe_demos` and `pe_fileio`.
 
 ## `pe_writer`
 

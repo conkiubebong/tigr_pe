@@ -1,6 +1,6 @@
 # Building images
 
-Import the builder from `pe_writer`. The `pe` import does not export enough to build an image on its own (see the [API reference](api.md#pe)).
+The builder is available from the main `pe` import (see the [API reference](api.md#pe)). `pe_writer` exports the same names and some lower-level ones.
 
 ## Two phases
 
@@ -14,9 +14,8 @@ Machine code needs addresses that the writer chooses, so you lay out first and e
 This program builds an executable that calls `ExitProcess(3)`:
 
 ```tigr
-from pe_writer import PE_SUBSYSTEM_CONSOLE, pe_new, pe_add_import, pe_layout
-from pe_writer import pe_text_rva, pe_iat_rva, pe_code_hex, pe_code_rel32, pe_emit
-from pe_inspect import pe_verify
+from pe import PE_SUBSYSTEM_CONSOLE, pe_new, pe_add_import, pe_layout
+from pe import pe_text_rva, pe_iat_rva, pe_code_hex, pe_code_rel32, pe_emit, pe_verify
 from pe_fileio import pe_write_binary
 
 def main() -> None:
@@ -70,9 +69,9 @@ If there is zero-filled space but no initialised data, the writer names the sect
 To store a 64-bit address in `.data`, reserve 8 bytes, lay out, write `pe_va(pe, rva)` into them with `pe_patch_data_u64`, and register the slot with `pe_add_reloc64` so the loader can adjust it:
 
 ```tigr
-from pe_writer import PE_SUBSYSTEM_CONSOLE, pe_new, pe_add_rdata_ascii, pe_add_data
-from pe_writer import pe_layout, pe_rdata_rva, pe_data_rva, pe_va
-from pe_writer import pe_patch_data_u64, pe_add_reloc64, pe_code_hex, pe_emit
+from pe import PE_SUBSYSTEM_CONSOLE, pe_new, pe_add_rdata_ascii, pe_add_data
+from pe import pe_layout, pe_rdata_rva, pe_data_rva, pe_va
+from pe import pe_patch_data_u64, pe_add_reloc64, pe_code_hex, pe_emit
 from pe_inspect import pe_count_relocs
 
 def main() -> None:
