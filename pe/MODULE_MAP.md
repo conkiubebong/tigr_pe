@@ -2,11 +2,11 @@
 
 Generated from the current .tg source tree for **tigr-pe**.
 
-- Distribution/import identifiers: `pe_demos, pe_fileio, pe_inspect, pe_writer`
+- Distribution/import identifiers: `pe, pe_demos, pe_fileio, pe_inspect, pe_writer`
 
 ## Capabilities
 
-Install with `daomai install tigr-pe`. Imports: `pe`, `pe_demos`, `pe_fileio`, `pe_inspect`, `pe_writer`. Depends on `tigr-bytesutil`. See the [consumer example](README.md#import).
+Install with `daomai install tigr-pe`. Imports: `pe`, `pe_demos`, `pe_fileio`, `pe_inspect`, `pe_writer`. Depends on `tigr-bytesutil`. See the [documentation](docs/README.md) and the [quick start](../README.md#quick-start). Paths below are relative to the repository root.
 
 | Task | Public API | Source owner |
 | --- | --- | --- |
