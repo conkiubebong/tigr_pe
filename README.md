@@ -5,7 +5,7 @@ Build and inspect Windows x64 PE32+ executable images from Tigr. You supply the 
 ## Install
 
 ```sh
-daomai install tigr-bytesutil-0.1.5
+daomai install tigr_bytesutil-0.2.0
 daomai install tigr_pe
 ```
 

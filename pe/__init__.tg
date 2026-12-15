@@ -1,4 +1,4 @@
-# Public entry point for tigr-pe.
+# Public entry point for tigr_pe.
 from pe.images.pe_writer import PeImage, pe_new, pe_emit
 from pe.images.pe_inspect import pe_verify
 from pe.images.pe_writer import PE_SUBSYSTEM_CONSOLE, PE_SUBSYSTEM_GUI
