@@ -1,12 +1,12 @@
 # Module map
 
-Generated from the current .tg source tree for **tigr-pe**.
+Generated from the current .tg source tree for **tigr_pe**.
 
 - Distribution/import identifiers: `pe, pe_demos, pe_fileio, pe_inspect, pe_writer`
 
 ## Capabilities
 
-Install with `daomai install tigr-pe`. Imports: `pe`, `pe_demos`, `pe_fileio`, `pe_inspect`, `pe_writer`. Depends on `tigr-bytesutil`. See the [documentation](docs/README.md) and the [quick start](../README.md#quick-start). Paths below are relative to the repository root.
+Install with `daomai install tigr_pe`. Imports: `pe`, `pe_demos`, `pe_fileio`, `pe_inspect`, `pe_writer`. Depends on `tigr_bytesutil`. See the [documentation](docs/README.md) and the [quick start](../README.md#quick-start). Paths below are relative to the repository root.
 
 | Task | Public API | Source owner |
 | --- | --- | --- |

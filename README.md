@@ -1,4 +1,4 @@
-# tigr-pe
+# tigr_pe
 
 Build and inspect Windows x64 PE32+ executable images from Tigr. You supply the machine code, data and DLL imports; the writer lays out the file and returns its bytes. Tested on Windows x64 and Linux x64. The images it produces run on Windows x64.
 
@@ -6,7 +6,7 @@ Build and inspect Windows x64 PE32+ executable images from Tigr. You supply the 
 
 ```sh
 daomai install tigr-bytesutil-0.1.5
-daomai install tigr-pe
+daomai install tigr_pe
 ```
 
 ## Quick start

@@ -1,4 +1,4 @@
-# tigr-pe documentation
+# tigr_pe documentation
 
 - [Building images](building-images.md): the two-phase builder, imports, data, relocations, options.
 - [Inspecting images](inspecting-images.md): verifying and listing the contents of an image.
@@ -9,7 +9,7 @@
 
 Install instructions and a quick start are in the [root README](../../README.md).
 
-An image is a `list[int]` of bytes (0 to 255). The library depends on `tigr-bytesutil`.
+An image is a `list[int]` of bytes (0 to 255). The library depends on `tigr_bytesutil`.
 
 ## Platforms
 

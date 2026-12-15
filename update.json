@@ -1,5 +1,5 @@
 {
-  "name": "tigr-pe",
+  "name": "tigr_pe",
   "description": "Build and inspect Windows x64 PE32+ executable images from Tigr.",
   "latest": "v0.1.2",
   "versions": {
