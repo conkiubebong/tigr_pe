@@ -8,7 +8,7 @@ The writer records the first error in `pe.error` and drops later ones. Once it i
 | `an import DLL or function name is empty or not printable ASCII` | the name is empty, longer than 255, or has spaces or non-ASCII characters |
 | `pe_layout called twice` | build a new `PeImage` for a new layout |
 | `the code capacity must be at least 1 byte` | pass a positive capacity |
-| `the subsystem must be PE_SUBSYSTEM_GUI (2) or PE_SUBSYSTEM_CONSOLE (3)` | wrong value given to `pe_new` |
+| `the subsystem must be GUI (2), console (3), or EFI application (10)` | wrong value given to `pe_new` |
 | `the image base is not a 64 KiB multiple in the user address range` | change `image_base` |
 | `a commit size exceeds its reserve size` | check the stack and heap fields |
 | `the image is larger than 1 GiB` | reduce the code capacity or data |

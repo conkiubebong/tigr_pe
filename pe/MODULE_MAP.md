@@ -11,10 +11,17 @@ Install with `daomai install tigr_pe`. Imports: `pe`, `pe_demos`, `pe_fileio`, `
 | Task | Public API | Source owner |
 | --- | --- | --- |
 | Emit PE32+ images with sections, DLL imports and DIR64 relocations | `PeImage`, `pe_add_import`, `pe_layout`, `pe_add_reloc64`, `pe_emit` | `pe/images/pe_writer.tg` |
+| Emit and verify AMD64 EFI application PE32+/COFF images | `PE_SUBSYSTEM_EFI_APPLICATION`, `pe_new`, `pe_emit`, `pe_verify` | `pe/images/pe_writer.tg`, `pe/images/pe_inspect.tg` |
 | Inspect image headers, sections, import tables and relocations | `pe_verify`, `pe_headers_ok`, `pe_list_sections`, `pe_list_imports`, `pe_count_relocs` | `pe/images/pe_inspect.tg` |
 | Generate demo executable images and write their bytes to disk | `pe_demo_exit42`, `pe_demo_hello`, `pe_write_binary` | `pe/samples/pe_demos.tg`, `pe/storage/pe_fileio.tg` |
 
 Build and inspect images on Windows x64 and Linux x64. The emitted images target Windows x64 PE32+ and use caller-supplied machine code.
+
+EFI subsystem support comes from Tigr compiler `vendor/tigr_pe` at
+`32481eb5e164461ff0fa6c092b148e6ef3b51c03`, MIT OR Apache-2.0; see
+`LICENSE-UPSTREAM`. The port adds no separate COFF object-file API.
+Existing root compatibility exports are preserved; subsystem 10 is also
+exported through `pe` and `pe_writer`. EFI boot has not been verified.
 
 ## Source ownership
 

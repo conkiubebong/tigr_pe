@@ -1,0 +1,59 @@
+"""EFI header/COFF regression; writes deterministic parity products to out/."""
+from byteints import u16le_at, u32le_at
+from pe import PE_SUBSYSTEM_EFI_APPLICATION
+from pe_writer import pe_new, pe_layout, pe_emit, pe_add_data, pe_add_reloc64, pe_data_rva, pe_patch_data_u64
+from pe_inspect import pe_verify, pe_dir_size, pe_count_relocs
+from pe_fileio import pe_write_binary
+
+
+def exercise(dynamic: bool, stub: bool, label: str) -> None:
+    pe = pe_new(PE_SUBSYSTEM_EFI_APPLICATION)
+    pe.image_base = 0x400000
+    pe.dynamic_base = dynamic
+    pe.dos_stub = stub
+    slot: list[int] = [0, 0, 0, 0, 0, 0, 0, 0]
+    offset = pe_add_data(pe, slot, 8)
+    pe_layout(pe, 4096)
+    assert pe.error == ""
+    pe_patch_data_u64(pe, offset, pe.image_base + pe_data_rva(pe, offset))
+    pe_add_reloc64(pe, pe_data_rva(pe, offset))
+    # xor eax,eax; ret: caller-supplied x64 EFI_SUCCESS entry body.
+    code: list[int] = [49, 192, 195]
+    image = pe_emit(pe, code, 0)
+    assert pe.error == "" and len(image) > 0
+    coff = u32le_at(image, 0x3C) + 4
+    opt = coff + 20
+    assert u16le_at(image, coff) == 0x8664
+    assert u16le_at(image, coff + 16) == 240
+    assert u16le_at(image, opt) == 0x20B
+    assert u16le_at(image, opt + 68) == 10
+    assert pe_dir_size(image, 1) == 0 and pe_dir_size(image, 12) == 0
+    problems: list[str] = pe_verify(image)
+    assert len(problems) == 0
+    if dynamic:
+        assert u16le_at(image, coff + 18) == 0x22
+        assert pe_count_relocs(image) == 1
+    else:
+        assert u16le_at(image, coff + 18) == 0x23
+        assert pe_dir_size(image, 5) == 0
+    assert pe_write_binary("out/" + label + ".efi", image)
+
+
+def main() -> None:
+    exercise(True, True, "efi-reloc-stub")
+    exercise(True, False, "efi-reloc")
+    exercise(False, True, "efi-fixed-stub")
+    exercise(False, False, "efi-fixed")
+    for subsystem in [0, 1, 9, 11, -1]:
+        pe = pe_new(subsystem)
+        pe_layout(pe, 1)
+        assert pe.error != "" and not pe.laid_out
+    pe = pe_new(PE_SUBSYSTEM_EFI_APPLICATION)
+    pe_layout(pe, 1)
+    empty: list[int] = []
+    bad = pe_emit(pe, empty, 0)
+    assert pe.error != "" and len(bad) == 0
+    print("EFI/COFF: OK")
+
+
+main()

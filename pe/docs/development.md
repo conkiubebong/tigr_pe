@@ -40,3 +40,12 @@ three managed fields (`dll_names`, `fn_names`, `error`); `PeImage` keeps its
 scalar and flat integer-list fields and inherits those reference bits.
 This changes the owner layout without widening compiler eligibility rules.
 All existing `PeImage` fields, constructor arguments and root imports remain.
+
+## EFI/COFF regression
+
+`tests/test_pe_efi.tg` checks subsystem 10, AMD64 COFF/PE32+ headers,
+relocations, fixed-base output, DOS stub options, invalid subsystems and
+empty code. Run it with the same search paths and an existing `out/`
+directory. It prints `EFI/COFF: OK` and writes four deterministic `.efi`
+images. `tests/run_tests.ps1` runs all three test files, including the
+functional lifetime checks; use the instrumented build above for heap proof.

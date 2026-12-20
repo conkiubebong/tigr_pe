@@ -57,6 +57,7 @@ def exercise() -> None:
 def main() -> None:
     args: list[str] = sys.argv
     count = int(args[len(args) - 1])
+    assert count > 0
     for i in range(count):
         exercise()
     print("PeImage lifetime: OK")

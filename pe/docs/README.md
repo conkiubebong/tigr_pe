@@ -13,8 +13,8 @@ An image is a `list[int]` of bytes (0 to 255). The library depends on `tigr_byte
 
 ## Platforms
 
-Building and inspecting images is tested on Windows x64 and Linux x64. The images target Windows x64 (PE32+, AMD64), so running one needs Windows x64. Other targets have not been verified.
+Building and inspecting images is tested on Windows x64 and Linux x64. The images target AMD64 PE32+: console/GUI images run on Windows x64; EFI application images require compatible firmware and caller-supplied entry code. Firmware boot is not tested. Other targets have not been verified.
 
 ## Scope
 
-The writer makes console or GUI executables with these sections: `.text`, `.rdata`, `.data` or `.bss`, and `.reloc`. It imports functions by name. It does not assemble or compile code: you pass the instruction bytes. It does not write DLLs, export tables, resources, debug information or imports by ordinal.
+The writer makes console, GUI or EFI application images with these sections: `.text`, `.rdata`, `.data` or `.bss`, and `.reloc`. It imports functions by name. It does not assemble or compile code: you pass the instruction bytes. It does not write DLLs, export tables, resources, debug information or imports by ordinal.

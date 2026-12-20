@@ -1,5 +1,18 @@
 # Building images
 
+## EFI applications
+
+Pass `PE_SUBSYSTEM_EFI_APPLICATION` (10) to `pe_new` to emit an AMD64
+PE32+/COFF EFI application. The constant is exported by both `pe` and
+`pe_writer`. The builder and verifier retain the compiler vendor's EFI
+behavior, including optional DOS stubs, fixed-base output and DIR64
+relocations. All other subsystem values except GUI (2) and console (3)
+remain rejected.
+
+Supply firmware-compatible x64 entry code yourself. Do not use Windows
+DLL-import demos as firmware programs. Structural and byte-parity tests
+cover EFI output; booting on firmware is outside the verified scope.
+
 The builder is available from the main `pe` import (see the [API reference](api.md#pe)). `pe_writer` exports the same names and some lower-level ones.
 
 ## Two phases

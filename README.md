@@ -1,6 +1,6 @@
 # tigr_pe
 
-Build and inspect Windows x64 PE32+ executable images from Tigr. You supply the machine code, data and DLL imports; the writer lays out the file and returns its bytes. Tested on Windows x64 and Linux x64. The images it produces run on Windows x64.
+Build and inspect AMD64 PE32+ images for Windows console/GUI programs and EFI applications from Tigr. You supply the machine code, data and DLL imports; the writer lays out the file and returns its bytes. Tested on Windows x64 and Linux x64. Console/GUI images run on Windows x64. EFI images use subsystem 10 and caller-supplied firmware entry code; firmware boot is not tested here.
 
 ## Install
 

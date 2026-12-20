@@ -6,7 +6,7 @@ Each heading is a public import name.
 
 `from pe import ...` gives what you need to build and check an image. Each name is the same as in `pe_writer` or `pe_inspect`, described below.
 
-- Builder: `PeImage`, `pe_new`, `PE_SUBSYSTEM_CONSOLE`, `PE_SUBSYSTEM_GUI`
+- Builder: `PeImage`, `pe_new`, `PE_SUBSYSTEM_CONSOLE`, `PE_SUBSYSTEM_GUI`, `PE_SUBSYSTEM_EFI_APPLICATION`
 - Inputs: `pe_add_import`, `pe_add_rdata`, `pe_add_rdata_ascii`, `pe_add_data`, `pe_add_bss`
 - Layout and addresses: `pe_layout`, `pe_text_rva`, `pe_iat_rva`, `pe_rdata_rva`, `pe_data_rva`, `pe_bss_rva`, `pe_va`
 - Relocations and patching: `pe_add_reloc64`, `pe_patch_data_u64`
@@ -17,9 +17,9 @@ The other inspection functions, the demos and file output are in `pe_inspect`, `
 
 ## `pe_writer`
 
-`pe_writer.PeImage` stores image options, sections, imports, relocations and the builder's error state. Create it with `pe_new`, select `PE_SUBSYSTEM_CONSOLE` or `PE_SUBSYSTEM_GUI`, add imports and data, call `pe_layout`, then pass the instruction bytes and entry offset to `pe_emit`. See [Building images](building-images.md).
+`pe_writer.PeImage` stores image options, sections, imports, relocations and the builder's error state. Create it with `pe_new`, select `PE_SUBSYSTEM_CONSOLE`, `PE_SUBSYSTEM_GUI` or `PE_SUBSYSTEM_EFI_APPLICATION`, add imports and data, call `pe_layout`, then pass the instruction bytes and entry offset to `pe_emit`. See [Building images](building-images.md).
 
-It also exports the constants `PE_SUBSYSTEM_GUI`, `PE_SUBSYSTEM_CONSOLE`, `PE_SECTION_ALIGNMENT`, `PE_FILE_ALIGNMENT`, `PE_DEFAULT_IMAGE_BASE`, `PE_OPTIONAL_HEADER_SIZE`, `PE_MAX_IMAGE_SIZE`, `PE_SCN_TEXT`, `PE_SCN_RDATA`, `PE_SCN_DATA`, `PE_SCN_BSS`, `PE_SCN_RELOC`, `PE_DLL_HIGH_ENTROPY_VA`, `PE_DLL_DYNAMIC_BASE` and `PE_DLL_NX_COMPAT`.
+It also exports the constants `PE_SUBSYSTEM_GUI`, `PE_SUBSYSTEM_EFI_APPLICATION`, `PE_SUBSYSTEM_CONSOLE`, `PE_SECTION_ALIGNMENT`, `PE_FILE_ALIGNMENT`, `PE_DEFAULT_IMAGE_BASE`, `PE_OPTIONAL_HEADER_SIZE`, `PE_MAX_IMAGE_SIZE`, `PE_SCN_TEXT`, `PE_SCN_RDATA`, `PE_SCN_DATA`, `PE_SCN_BSS`, `PE_SCN_RELOC`, `PE_DLL_HIGH_ENTROPY_VA`, `PE_DLL_DYNAMIC_BASE` and `PE_DLL_NX_COMPAT`.
 
 - `pe_align(value: int, alignment: int) -> int` — Round a value up to an alignment.
 - `pe_append_u16le(v: int, out: list[int]) -> None` — Append a 16-bit little-endian value.
