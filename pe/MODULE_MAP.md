@@ -18,6 +18,11 @@ Build and inspect images on Windows x64 and Linux x64. The emitted images target
 
 ## Source ownership
 
+`PeImageNames` in `pe/images/pe_writer.tg` owns import-name lists and error
+text for `PeImage`. It is a layout base; consumers continue to construct
+`PeImage` or call `pe_new` through the existing entry points. The focused
+owner regression is `tests/test_pe_lifetime.tg` (excluded from the source ZIP).
+
 - `pe/samples/pe_demos.tg`
 - `pe/storage/pe_fileio.tg`
 - `pe/images/pe_inspect.tg`

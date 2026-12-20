@@ -43,7 +43,15 @@ PE_DLL_HIGH_ENTROPY_VA: int = 0x0020
 PE_DLL_DYNAMIC_BASE: int = 0x0040
 PE_DLL_NX_COMPAT: int = 0x0100
 
-class PeImage:
+class PeImageNames:
+    """Import names and error text owned by the inherited reference layout."""
+
+    dll_names: list[str]
+    fn_names: list[str]
+    error: str
+
+
+class PeImage(PeImageNames):
     # ---- options (set after pe_new, before pe_layout) ----
     subsystem: int
     image_base: int
@@ -54,8 +62,6 @@ class PeImage:
     heap_reserve: int
     heap_commit: int
     # ---- inputs ----
-    dll_names: list[str]
-    fn_names: list[str]
     fn_dll: list[int]
     rdata: list[int]
     data: list[int]
@@ -81,8 +87,6 @@ class PeImage:
     dll_name_off: list[int]
     fn_hint_off: list[int]
     fn_slot_rva: list[int]
-    # ---- status ----
-    error: str
 
     def __init__(self, subsystem: int):
         self.subsystem = subsystem

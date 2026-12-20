@@ -1,0 +1,65 @@
+"""Run n times; native --mem-stats --mem-debug must finish with live=0.
+
+The heap assertion requires the compiler's inherited reference-mask fix.
+"""
+import sys
+from pe_writer import PeImage, PE_SUBSYSTEM_CONSOLE, pe_new, pe_add_import, pe_layout, pe_emit
+
+
+def returned_owner(pe: PeImage) -> PeImage:
+    return pe
+
+
+def returned_names() -> list[str]:
+    pe = pe_new(PE_SUBSYSTEM_CONSOLE)
+    pe_add_import(pe, "dynamic" + str(1) + ".dll", "symbol" + str(2))
+    return pe.fn_names
+
+
+def returned_data() -> list[int]:
+    pe = pe_new(PE_SUBSYSTEM_CONSOLE)
+    pe.data.append(37)
+    return pe.data
+
+
+def exercise() -> None:
+    empty = pe_new(PE_SUBSYSTEM_CONSOLE)
+    assert empty.error == ""
+    pe = pe_new(PE_SUBSYSTEM_CONSOLE)
+    for i in range(18):
+        pe_add_import(pe, "library" + str(i % 3) + ".dll", "symbol" + str(i))
+    alias = returned_owner(pe)
+    del pe
+    pe_layout(alias, 4096)
+    assert alias.error == ""
+    assert len(alias.dll_names) == 3 and len(alias.fn_names) == 18
+    code: list[int] = [195]
+    image = pe_emit(alias, code, 0)
+    assert alias.error == "" and len(image) > 0
+    names = returned_names()
+    data = returned_data()
+    assert names[0] == "symbol2" and data[0] == 37
+    # Reference lists inherited from the base and flat lists in the leaf
+    # must both survive releasing either of two owners.
+    other = pe_new(PE_SUBSYSTEM_CONSOLE)
+    other.fn_names = alias.fn_names
+    other.dll_names = alias.dll_names
+    other.data = data
+    alias.data = data
+    del alias
+    assert len(other.fn_names) == 18 and other.dll_names[1] == "library1.dll"
+    other.data.append(42)
+    assert len(data) == 2 and data[1] == 42
+    del other
+    assert names[0] == "symbol2" and data[1] == 42
+
+
+def main() -> None:
+    args: list[str] = sys.argv
+    count = int(args[len(args) - 1])
+    for i in range(count):
+        exercise()
+    print("PeImage lifetime: OK")
+
+
+main()

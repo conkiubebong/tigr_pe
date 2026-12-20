@@ -23,3 +23,20 @@ daomai run --path <tigr_pe> --path <tigr_bytesutil> <tigr_pe>/tests/test_pe_writ
 ```
 
 It checks image layout, imports, relocation records, malformed headers and binary output, and ends with `RESULT: passed=174 failed=0`. Read that line to tell whether it passed. It does not run the executables it writes to `out/`; on Windows x64 you can run them and compare with the [demo table](demos-and-files.md#demo-executables).
+
+## Owner lifetime regression
+
+`tests/test_pe_lifetime.tg` checks empty and populated builders, returned owner
+and list aliases, and shared name/data lists after releasing either owner.
+Build with `--release --mem-stats --mem-debug`, the same two search paths as
+above, and run the executable with each of `1`, `10`, `50`, `100`.
+Each run must print `PeImage lifetime: OK` and report `live=0`.
+
+The heap requirement needs the compiler's inherited reference-mask merge
+(Tigr commit `961d5c5458ccad058ab013395dd3ea9080f9cda8`). The tested Windows
+DaoMai identifies as source-only 0.2.37, not the released 0.2.29; the older
+release is not evidence for zero retained blocks. `PeImageNames` holds the
+three managed fields (`dll_names`, `fn_names`, `error`); `PeImage` keeps its
+scalar and flat integer-list fields and inherits those reference bits.
+This changes the owner layout without widening compiler eligibility rules.
+All existing `PeImage` fields, constructor arguments and root imports remain.
