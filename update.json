@@ -4,8 +4,21 @@
   "summary": "Build and inspect Windows x64 and EFI AMD64 PE32+ images: you supply machine code, data and DLL imports, the writer lays out the file and returns bytes.",
   "domain": "system-os",
   "use_when": "Use it to generate or parse Windows .exe/.dll PE files, or emit EFI application images, for example in a compiler backend or binary inspector.",
-  "keywords": ["pe", "pe32+", "exe", "dll", "portable executable", "windows", "linker", "imports", "efi", "uefi", "coff", "amd64"],
-  "latest": "v0.2.0",
+  "keywords": [
+    "pe",
+    "pe32+",
+    "exe",
+    "dll",
+    "portable executable",
+    "windows",
+    "linker",
+    "imports",
+    "efi",
+    "uefi",
+    "coff",
+    "amd64"
+  ],
+  "latest": "v0.2.1",
   "versions": {
     "v0.1.2": {
       "dependencies": {
@@ -22,6 +35,14 @@
       "dependencies": {
         "tigr_bytesutil": "v0.2.0"
       }
+    },
+    "v0.2.1": {
+      "url": "https://github.com/conkiubebong/tigr_pe/releases/download/v0.2.1/tigr_pe-v0.2.1.zip",
+      "sha256": "a5f9b9b055aed9c59cff4afdf149803841a2cb3c6a227f25a16a97f075433a5c",
+      "date": "2026-12-21",
+      "dependencies": {
+        "tigr_bytesutil": "v0.2.0"
+      }
     }
   },
   "imports": [
@@ -32,6 +53,7 @@
     "pe_writer"
   ],
   "verified_targets": [
-    "windows-x64"
+    "windows-x64",
+    "linux-x64"
   ]
 }
