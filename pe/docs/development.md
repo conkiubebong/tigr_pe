@@ -32,14 +32,12 @@ Build with `--release --mem-stats --mem-debug`, the same two search paths as
 above, and run the executable with each of `1`, `10`, `50`, `100`.
 Each run must print `PeImage lifetime: OK` and report `live=0`.
 
-The heap requirement needs the compiler's inherited reference-mask merge
-(Tigr commit `961d5c5458ccad058ab013395dd3ea9080f9cda8`). The tested Windows
-DaoMai identifies as source-only 0.2.37, not the released 0.2.29; the older
-release is not evidence for zero retained blocks. `PeImageNames` holds the
-three managed fields (`dll_names`, `fn_names`, `error`); `PeImage` keeps its
-scalar and flat integer-list fields and inherits those reference bits.
-This changes the owner layout without widening compiler eligibility rules.
-All existing `PeImage` fields, constructor arguments and root imports remain.
+Heap proof requires inherited reference-mask support. The verified Windows
+compiler is source-only DaoMai 0.2.37 built from parent revision `148723cc`;
+released 0.2.29 is not verified for zero retained blocks. `PeImageNames` owns
+`dll_names`, `fn_names` and `error`; the scalar/flat-integer-list `PeImage`
+inherits their reference bits. Constructor arguments, fields, imports and
+compiler eligibility rules are preserved.
 
 ## EFI/COFF regression
 
